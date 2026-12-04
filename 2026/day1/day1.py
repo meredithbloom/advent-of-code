@@ -5,11 +5,6 @@ with open("input.txt", "r") as f:
 
 nums = [int(n) for n in test_input.split("\n")]
 
-cnt = collections.Counter();
-
-for num in nums:
-    cnt[num] += 1
-
 top3 = collections.Counter(nums).most_common(3)
 
 print(top3)
