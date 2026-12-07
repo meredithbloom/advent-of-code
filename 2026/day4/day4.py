@@ -1,60 +1,38 @@
 from itertools import batched
 
 instructions = list()
+one_barcode = str()
 
 with open("testinput.txt", "r", encoding="utf-8") as file:
   for line in file:
     instruction = line.strip()
+    one_barcode+=instruction
     instructions.append(instruction)
     
 
 print(instructions)
 
+print(one_barcode)
 
-def count_instructions(row):
-  unique_chars = set(row)
-  # if only has ? or just 1 specified letter, only 1 instruction
-  if len(unique_chars) == 1 and "?" in unique_chars:
-    return 1
-  elif len(unique_chars) == 2 and "?" in unique_chars:
-    return 1
-  else:
-    group_indices(row)
+def count_instructions(row: str) -> int:
+  print(min_instructions(row))
+  return min_instructions(row)
       
 
-def group_indices(row):
-  length = len(row)
-  for L in range(1, length-1):
-    chars = list()
-    for index in range(0, length-1):
-      if index % L == 0:
-        # print(f"{index} is equally divisible by {L}. adding {row[index]} to chars array at repeating index")
-        chars.append(row[index])
-    print(f"the characters at repeating length {L} are {chars}")
-    if len(set(chars)) == 1:
-      # we need to check for same Length at other indices
-      print(f"we found a repeating character at every {L} steps")
-      break
+def min_instructions(barcode: str) -> int:
+    n = len(barcode)
+    for length in range(1, n + 1):
+        # Check every offset in the repeating cycle
+        if all(len(set(barcode[i::length]) - {'?'}) <= 1 for i in range(length)):
+            # print(f"checking every offset of length {length}")
+            return length
+    # print(n)
 
-    
-    
-
-
-def find_repeating_units(s: str) -> str | None:
-  n = len(s)
-  print(f"finding repeating units in {s}, of length {n}")
-  for size in range(1, n//2 + 1):
-    # check if all chunks of "size" are identical
-    print(f"checking substring of size {size}")
-    batches = batched(s, size)
-    print(list(batches))
-    if len(set(batches)) == 1:
-      return s[:size]
-      
-  return None
-
-
+min_count = 0
 for r in instructions:
-  print(count_instructions(r))
+  min_count += count_instructions(r)
+  
+print(min_instructions(one_barcode))
 
+# print(min_count)
     
