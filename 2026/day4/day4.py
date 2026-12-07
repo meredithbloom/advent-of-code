@@ -14,10 +14,6 @@ print(instructions)
 
 print(one_barcode)
 
-def count_instructions(row: str) -> int:
-  print(min_instructions(row))
-  return min_instructions(row)
-      
 
 def min_instructions(barcode: str) -> int:
     n = len(barcode)
@@ -30,7 +26,7 @@ def min_instructions(barcode: str) -> int:
 
 min_count = 0
 for r in instructions:
-  min_count += count_instructions(r)
+  min_count += min_instructions(r)
   
 print(min_instructions(one_barcode))
 
