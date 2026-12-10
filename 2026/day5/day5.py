@@ -1,8 +1,8 @@
-import re, itertools, math
+import re, itertools, collections
 
 buttons = list()
 
-with open("testinput.txt", "r", encoding="utf-8") as file:
+with open("input.txt", "r", encoding="utf-8") as file:
   for line in file:
     buttons = line.split()
 
@@ -108,6 +108,27 @@ def calc_instructions(steps):
 
 # print(calc_instructions(('4096', '*2', '*2')))
 
+def find_reachable_outcomes(buts):
+  visited = {0}
+  pending = collections.deque([0])
+  print(pending)
+  
+  while pending:
+    current = pending.popleft()
+    for button in buts:
+      button_type = identify_type(button)
+      next_val = route_method(button_type, current, button)
+      
+      if not 0 <= next_val <= 9999:
+        continue
+      if next_val in visited:
+        continue
+      
+      visited.add(next_val)
+      pending.append(next_val)
+  return visited
+
+
 buttons = clean_buttons(buttons)
 starting_buttons = identify_starting_buttons(buttons)
 # print(starting_buttons)
@@ -116,15 +137,16 @@ button_combos = generate_combinations(buttons, starting_buttons)
 # print(len(button_combos))
 
 
-outcomes = list()
+# outcomes = list()
 
-for b_c in button_combos:
-  o = calc_instructions(b_c)
-  outcomes.append(o)
+# for b_c in button_combos:
+#   o = calc_instructions(b_c)
+#   outcomes.append(o)
 
 
+outcomes = find_reachable_outcomes(buttons)
 
 # print(set(outcomes))
-reduced = set(outcomes)
-print(sorted(reduced))
-print(sum(reduced))
+# reduced = set(outcomes)
+# print(sorted(outcomes))
+print(sum(outcomes))
